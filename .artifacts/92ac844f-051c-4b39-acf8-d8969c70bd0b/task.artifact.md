@@ -1,0 +1,7 @@
+- `[x]` Remove redundant `verticalScroll` from `HomeScreen.kt`
+- `[x]` Remove redundant `verticalScroll` from `AboutUs.kt`
+- `[x]` Remove redundant `verticalScroll` from `EventsAndAnnouncements.kt`
+- `[x]` Remove redundant `verticalScroll` from `FLL.kt`
+- `[x]` Remove redundant `verticalScroll` from `FTC.kt`
+- `[x]` Remove redundant `verticalScroll` from `Proiecte.kt`
+- `[x]` Verify the fix by building the project

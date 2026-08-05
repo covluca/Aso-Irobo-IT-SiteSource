@@ -1,0 +1,5 @@
+- [x] Remove redundant scroll/size modifiers in `AboutUs.kt`
+- [x] Remove redundant scroll modifiers in `FLL.kt`
+- [x] Remove redundant scroll modifiers in `FTC.kt`
+- [x] Remove redundant size modifiers in `EventsAndAnnouncements.kt`
+- [ ] Verify scrolling and layout in all screens

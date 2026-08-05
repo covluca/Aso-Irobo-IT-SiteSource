@@ -1,0 +1,16 @@
+- [x] Home Screen Overhaul
+    - [x] Implement `HomeCarousel` with `HorizontalPager`
+    - [x] Redesign `TwoSurface` into compact centered cards
+    - [x] Remove `ImagineEchipa` and emojis
+- [x] Consolidated "Despre Noi" Page
+    - [x] Center all content and sections
+    - [x] Implement auto-scroll via `BringIntoViewRequester`
+    - [x] Improve Team cards (social links, styling)
+- [x] Project "VoTIN" Journey
+    - [x] Update Erasmus section with milestones and social links
+- [x] Events & Announcements Cleanup
+    - [x] Remove unverified events (Vasilati)
+    - [x] Add official social media links
+- [x] Precision Gallery Centering
+    - [x] Horizontal centering for FTC/FLL photo grids
+- [x] Final verification and build

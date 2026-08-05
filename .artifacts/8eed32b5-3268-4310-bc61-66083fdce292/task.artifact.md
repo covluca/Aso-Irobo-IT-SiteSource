@@ -1,0 +1,9 @@
+- [x] Fix Layout Visibility Issues
+    - [x] Remove `weight(1f)` from Task Card in `TeamManagement.kt`
+    - [x] Replace nested `LazyColumn` with `Column` in `TeamManagement.kt`
+    - [x] Add explicit task count diagnostic in UI
+- [x] Improve Data Extraction
+    - [x] Add key normalization for stats lookup in `WebhookService.kt`
+- [x] Verification
+    - [x] Confirm task list visibility
+    - [x] Confirm stats population

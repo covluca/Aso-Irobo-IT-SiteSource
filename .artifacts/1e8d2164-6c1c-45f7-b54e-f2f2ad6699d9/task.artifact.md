@@ -1,0 +1,5 @@
+- [x] Update `ProjectData` model with `fullDescription`, `gallery`, and `impact`
+- [x] Implement `ProjectDetailScreen` in `Proiecte.kt`
+- [x] Add state management for project selection in `Proiecte`
+- [x] Fill in detailed content for all 4 projects
+- [x] Verify navigation and back behavior

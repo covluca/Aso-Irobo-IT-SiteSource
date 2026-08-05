@@ -1,354 +1,249 @@
 package org.asoiroboit.project.screens
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Shapes
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.*
+import androidx.compose.material.icons.filled.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.asoiroboit.project.tabs.Tab
-import org.asoiroboit.project.tabs.TabGroup
-import org.asoiroboit.project.tabs.TabList
-import org.asoiroboit.project.tabs.TabPanel
-import org.asoiroboit.project.tabs.rememberTabGroupState
+import androidx.compose.ui.unit.sp
+import org.asoiroboit.project.theme.*
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.ui.tooling.preview.Preview
-import siteasociatie.composeapp.generated.resources.Erasmus
-import siteasociatie.composeapp.generated.resources.Kaufland
-import siteasociatie.composeapp.generated.resources.Nuclearelectrica
-import siteasociatie.composeapp.generated.resources.Res
+import siteasociatie.composeapp.generated.resources.*
 
-import org.jetbrains.compose.resources.DrawableResource
-import siteasociatie.composeapp.generated.resources.Orange
-import siteasociatie.composeapp.generated.resources.OrangeC1
-import siteasociatie.composeapp.generated.resources.OrangeC2
-
-data class CarouselItem(
-    val id: Int, val imageResId: DrawableResource, val contentDescription: String
-)
-
-@Preview
 @Composable
 fun Proiecte() {
+    var selectedProject by remember { mutableStateOf<ProjectData?>(null) }
 
-
-    val categories = listOf("Nuclear Electrica", "StartONG", "Orange", "Erasmus")
-
-    val state = rememberTabGroupState(
-        selectedTab = categories.first(), orderedTabs = categories
-    )
-
-    TabGroup(state = state) {
-        TabList(
-            activateOnFocus = true, shape = Shapes().large, modifier = Modifier.fillMaxWidth()
-        ) {
-            categories.forEach { key ->
-                Tab(key = key, indication = LocalIndication.current) {
-                    Surface(
-                        color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(17.dp)
-                    ) {
-                        Text(
-                            modifier = Modifier.weight(2f)
-                                .defaultMinSize(minWidth = 80.dp, minHeight = 32.dp)
-                                .padding(vertical = 17.dp, horizontal = 8.dp),
-                            text = key,
-                            textAlign = TextAlign.Center,
-                            style = MaterialTheme.typography.displaySmall
-                        )
-                    }
-                }
-            }
-
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        if (selectedProject == null) {
+            PageHero("Proiectele noastre", Res.drawable.Ftc24, alignment = Alignment.TopCenter, height = 350.dp)
+            Spacer(Modifier.height(64.dp))
+            ProjectGrid(onProjectClick = { selectedProject = it })
+        } else {
+            ProjectDetailScreen(project = selectedProject!!, onBack = { selectedProject = null })
         }
 
-
-
-        categories.forEach { key ->
-            TabPanel(key = key) {
-                when (key) {
-                    "Nuclear Electrica" -> Column {
-                        NuclearElectrica()
-                        Footer()
-                    }
-
-                    "StartONG" -> Column {
-                        StartONG()
-                        Footer()
-                    }
-
-                    "Orange" -> Column {
-                        Orange()
-                        Footer()
-                    }
-
-                    "Erasmus" -> Column {
-                        Erasmus()
-                        Footer()
-                    }
-
-                    else -> Box() {
-                        Text("Content for $key", style = MaterialTheme.typography.titleLarge)
-                    }
-                }
-
-            }
-
-        }
+        Spacer(Modifier.height(64.dp))
+        Footer()
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun NuclearElectrica() {
-    Column {
-        Surface(
-            shape = RoundedCornerShape(17.dp, 17.dp, 0.dp, 0.dp),
-            modifier = Modifier.height(IntrinsicSize.Max).padding(start = 120.dp, top = 30.dp)
-        ) {
-            Image(
-                modifier = Modifier.padding(8.dp, 8.dp).size(300.dp),
-                painter = painterResource(Res.drawable.Nuclearelectrica),
-                contentDescription = ""
-            )
-        }
-
-        Surface(
-            color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(0.dp, 17.dp, 17.dp, 17.dp),
-            modifier = Modifier.padding(120.dp, 0.dp, 120.dp, 48.dp)
-        ) {
-            Text(
-                text = "Asociația de Inițiere în Robotică si IT  anunță că in perioada aprilie 2023 -octombrie 2024 are în desfășurare un proiect de îmbunătățire a bazei materiale necesare creșterii performanței în domeniul roboticii și IT .\n" + "Acest proiect  este finanțat  de S. N. NUCLEARELECTRICA S.A.  Finanțarea în valoare de 93.380 RON va fi folosită pentru achiziționarea de mobilier, laptopuri, televizoare, componente specifice construirii de roboți performanți, consumabile pentru aparatura deja existentă și, nu în ultimul rând, de echipament personalizat necesar pentru participarea la evenimentele viitoare.  In ultimii 4 ani (2019-2022), Nuclearelectrica a investit în total peste 40 milioane de lei în 168 de proiecte de implicare în comunitate, din care:\n" + "- peste 10 milioane lei în educatie (dotări de laboratoare de fizică-chimie-biologie-robotică; dotări de biblioteci; aparatură pentru învatamânt online și performant (table interactive, tablete, videoproiectoare); susținerea performanței (participări la concursuri școlare); susținerea proiectelor de orientare în carieră pentru tineri; programe de vară pentru elevi și studenți);\n" + "- peste 19 milioane lei în sănătate (dotîri de spitale, clinici și cabinete medicale; susținerea tratamentelor; crearea de facilități de recuperare pentru copii și tineri cu dizabilități; achiziția de aparatură pentru persoanele cu dizabilități);\n" + "- 2,9 milioane în protecția mediului (împăduriri, acțiuni de curățare a apelor; achiziția de sisteme de producere de energie verde).\n" + "Deoarece Asociația de Inițiere în Robotica și IT susține două echipe de robotică educațională, 11-15 ani , respectiv 15 -18 ani , materialele obținute în urma acestei sponsorizări vor contribui marcant la desfășurarea optimă a activităților de inițiere, descoperire, predare și însușire aprofundată a roboticii educaționale , precum și la  îmbunătățirea performanțelor echipelor ce participă în competițiile de robotică educațională FIRST Lego League , respectiv FIRST Tech Challenge .\n" + "Activitățile de robotică educațională au la bază principiile STEAM ( Știință , Tehnologie , Inginerie , Artă, Matematică), iar mijloacele materiale reprezintă un element definitoriu in dezvoltarea competenţelor de cooperare, comunicare, descoperirea diverselor aptitudini tehnice și nontehnice ale copiilor, având la bază ideea construcției unui ROBOT.\n" + "Activitățile desfășurate în cadrul asociației completează noțiunile teoretice deprinse în școală si încearcă să pună în practică noțiunile învățate prin experimente și modele practice.  Noțiunile de fizică sunt integrate în construcțiile mecanice , noțiunile de programare sunt integrate în programarea efectivă a roboților,  noțiunile de logică sunt integrate în proiectele dezvoltate , noțiunile de artă sunt integrate în designul elementelor construite, noțiunile de inginerie sunt integrate în soluțiile alese pentru realizarea roboților . \n" + "De asemenea, dotările create în urma acestei sponsorizări vor ajuta și departamentele de management și PR  în dezvoltarea unor competențe și abilități care să inspire o generație de lideri în știință și tehnologie, care sunt amabili și profesioniști. Ținem să precizăm că toate aceste activități sunt alternative de studiu  și dezvoltare personală a copiilor .\n" + "Rezultatele obținute până acum de echipele noastre sunt încurajatoare și ajutorul oferit de S.N. Nuclearelectrica S.A va da aripi și încredere următoarelor generații de elevi care vor conștientiza ca efortul lor este apreciat .\n" + "Sponsorul nostru  SOCIETATEA NAȚIONALĂ NUCLEARELECTRICA S.A. dovedește încă o dată întregii comunități, și mai ales nouă – beneficiarilor direcți (elevi și mentori) și beneficiarilor indirecți (părinți, autorități locale) - o implicare masivă, concretă și eficientă în dezvoltarea unor generații bine pregătite care pot fi absorbite ușor în piața forței de muncă.\n" + "Implicați sufletește în activitatea  pe care o desfășurăm zi de zi, mentorii și membrii echipelor  aduc mulțumiri speciale  sponsorului nostru pentru susținere și încredere!",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(33.dp, 33.dp),
-
-                )
-        }
-    }
-}
-
-@Composable
-fun StartONG() {
-    Column {
-        Surface(
-            color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(17.dp, 17.dp, 0.dp, 0.dp),
-            modifier = Modifier.height(IntrinsicSize.Max).padding(start = 120.dp, top = 30.dp)
-        ) {
-            Image(
-                modifier = Modifier.padding(8.dp, 8.dp).size(300.dp),
-                painter = painterResource(Res.drawable.Kaufland),
-                contentDescription = ""
-            )
-        }
-
-        Surface(
-            color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(0.dp, 17.dp, 17.dp, 17.dp),
-            modifier = Modifier.padding(120.dp, 0.dp, 120.dp, 48.dp)
-        ) {
-            Text(
-                text = "Avem vești minunate!\n" + "Asociația de Inițiere în Robotică și IT a câștigat proiectul „Generație prin educație”, cu sprijinul programului Start ONG, lansat de Kaufland România și implementat de Asociația Act for Tomorrow! \n" + "Prin acest proiect, în valoare de 24.400 lei, vom continua misiunea noastră de a forma tinerii în domeniul STEAM (Știință, Tehnologie, Inginerie, Artă și Matematică) prin:\n" + "cursuri interactive\n" + "sesiuni de consiliere și mentorat\n" + "conferințe și workshopuri aplicate\n" + "Scopul nostru este dezvoltarea deprinderilor practice, înțelegerea fenomenelor științifice și promovarea valorilor autentice prin conceptul de Gracious Professionalism – profesionalism cu generozitate – adus în România de comunitatea echipelor de robotică FIRST. \n" + "Noutatea acestui proiect constă în:\n" + "   extinderea activităților către un număr mai mare de beneficiari\n" + "   consolidarea parteneriatelor educaționale\n" + "   integrarea unor sesiuni aplicate de rezolvare a problemelor reale\n" + "Mulțumim tuturor celor care cred în educația prin inovație!",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(33.dp, 33.dp),
-
-                )
-        }
-    }
-}
-
-@Composable
-fun Erasmus() {
-    Column {
-        Surface(
-            color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(17.dp, 17.dp, 0.dp, 0.dp),
-            modifier = Modifier.height(IntrinsicSize.Max).padding(start = 120.dp, top = 30.dp)
-        ) {
-            Image(
-                modifier = Modifier.padding(8.dp, 8.dp).size(300.dp),
-                painter = painterResource(Res.drawable.Erasmus),
-                contentDescription = ""
-            )
-        }
-
-        Surface(
-            color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(0.dp, 17.dp, 17.dp, 17.dp),
-            modifier = Modifier.padding(120.dp, 0.dp, 120.dp, 48.dp)
-        ) {
-            Text(
-                text = "Anunț oficial – Proiect Erasmus+ aprobat pentru cofinantare\n" + "Organizația noastră are plăcerea să anunțe aprobarea proiectului depus în cadrul programului Erasmus+, Acțiunea Cheie 1 – Proiecte de participare a tinerilor (KA154), în cadrul Apelului 2025 – Runda 1.\n" + "   Titlu proiect : Vocea Tineretului\n" + "   Cod proiect: 2025-1-RO01-KA154-YOU-000304557\n" + "   Poziție în lista de selecție: 10\n" + "   Statut: Proiect selectat pentru finanțare\n" + "Mulțumim echipei care a contribuit la scrierea proiectului și partenerilor implicați. Așteptăm cu entuziasm implementarea activităților planificate alături de tineri și comunitate!\n",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(33.dp, 33.dp),
-
-                )
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun Orange() {
-    val items = remember {
+fun ProjectGrid(onProjectClick: (ProjectData) -> Unit) {
+    val projects = remember {
         listOf(
-            CarouselItem(1, Res.drawable.OrangeC1, "2"),
-            CarouselItem(2, Res.drawable.OrangeC2, "3"),
-            CarouselItem(4, Res.drawable.OrangeC1, "5"),
-            CarouselItem(5, Res.drawable.OrangeC2, "6"),
-            CarouselItem(1, Res.drawable.OrangeC1, "2"),
-            CarouselItem(2, Res.drawable.OrangeC2, "3"),
-            CarouselItem(4, Res.drawable.OrangeC1, "5"),
-            CarouselItem(5, Res.drawable.OrangeC2, "6"),
-            CarouselItem(1, Res.drawable.OrangeC1, "2"),
-            CarouselItem(2, Res.drawable.OrangeC2, "3"),
-            CarouselItem(4, Res.drawable.OrangeC1, "5"),
-            CarouselItem(5, Res.drawable.OrangeC2, "6"),
-            CarouselItem(1, Res.drawable.OrangeC1, "2"),
-            CarouselItem(2, Res.drawable.OrangeC2, "3"),
-            CarouselItem(4, Res.drawable.OrangeC1, "5"),
-            CarouselItem(5, Res.drawable.OrangeC2, "6"),
+            ProjectData(
+                "S.N. Nuclear Electrica S.A.", 
+                "Dotarea laboratoarelor și creșterea performanței în robotică prin investiții în tehnologie de ultimă oră.", 
+                Res.drawable.Nuclearelectrica,
+                "Asociația de Inițiere în Robotică si IT anunță că in perioada aprilie 2023 - octombrie 2024 are în desfășurare un proiect de îmbunătățire a bazei materiale necesare creșterii performanței în domeniul roboticii și IT. Finanțarea în valoare de 93.380 RON a fost folosită pentru achiziționarea de mobilier, laptopuri, televizoare și componente specifice pentru roboți performanți.",
+                listOf("93.380 RON Finanțare", "100+ Elevi beneficiari", "Dotări de ultimă oră")
+            ),
+            ProjectData(
+                "Vocea Tineretului (VoTin)", 
+                "Încurajarea participării active a tinerilor la viața comunității și dialogul cu autoritățile publice.", 
+                Res.drawable.votin,
+                "Vocea Tineretului (VoTin) este un proiect finanțat prin programul Erasmus+, implementat de Asociația de Inițiere în Robotică și IT, care încurajează participarea activă a tinerilor la viața comunității și dialogul cu autoritățile publice. Prin consultări, dezbateri și activități de educație non-formală, tinerii și-au exprimat ideile, au propus soluții pentru dezvoltarea comunității și au participat la un dialog direct cu reprezentanții administrației locale și județene. Un rezultat important al proiectului este aplicația VoTin, un instrument digital care facilitează comunicarea dintre tineri și factorii de decizie.",
+                listOf("136 de tineri implicați", "4 evenimente civice", "Aplicația digitală VoTin", "Program: Erasmus+ 2025–2026")
+            ),
+            ProjectData(
+                "Start ONG (Kaufland)", 
+                "Generație prin educație - cursuri de robotică și mentorat pentru tinerii din comunitate.", 
+                Res.drawable.Kaufland,
+                "Proiectul „Generație prin educație”, susținut de Kaufland România, vizează formarea tinerilor în domeniul STEAM prin cursuri interactive, sesiuni de mentorat și workshopuri aplicate. Ne concentrăm pe dezvoltarea deprinderilor practice și promovarea valorilor Gracious Professionalism.",
+                listOf("24.400 RON Buget", "Cursuri STEAM", "Mentorat personalizat")
+            ),
+            ProjectData(
+                "Orange SuperCoders", 
+                "Inițiere în programare și logică digitală pentru elevii claselor primare și gimnaziale.", 
+                Res.drawable.Orange,
+                "SuperCoders este o inițiativă susținută de Fundația Orange care introduce copiii în lumea programării. Participanții învață să creeze propriile proiecte digitale, depășindu-și emoțiile și prezentând rezultatele în fața unei audiențe live.",
+                listOf("50+ Copii instruiți", "Ateliere programare", "Prezentări publice")
+            ),
+            ProjectData(
+                "Code4Future – Programming for All", 
+                "Dezvoltarea competențelor digitale prin ateliere interactive, activități practice și hackathoane.", 
+                Res.drawable.codeweek,
+                "Code4Future – Programming for All este un proiect educațional dedicat dezvoltării competențelor digitale și de programare în rândul copiilor și tinerilor. Prin ateliere interactive, activități practice și provocări de tip hackathon, participanții au descoperit bazele programării folosind Scratch, Python și HTML/CSS, dezvoltând creativitatea, gândirea logică și spiritul de echipă. Proiectul a promovat incluziunea digitală și egalitatea de șanse, încurajând participarea fetelor în domeniul STEM. Ca rezultat, au fost formați elevi și profesori, au fost create cluburi locale de programare și a fost consolidată comunitatea Code Week la nivel local.",
+                listOf("Program: EU Code Week", "Perioada: 2025", "Scratch, Python, HTML/CSS", "Incluziune digitală")
+            ),
+            ProjectData(
+                "DroneEDU – Viitorul zboară din comunități", 
+                "🚁 Educație prin tehnologie pentru meseriile viitorului. Pilotaj drone, AI și analiză de date.", 
+                Res.drawable.droneedu,
+                "DroneEDU este un proiect implementat de Asociația de Inițiere în Robotică și IT în cadrul Programului special Start ONG – Ready4Future 2025. Proiectul aduce tehnologiile viitorului mai aproape de tineri prin ateliere practice de pilotaj al dronelor, inteligență artificială și analiză de date. Prin intermediul unui laborator mobil, 100 de elevi din Pitești, Ștefănești și Mărăcineni vor învăța să utilizeze dronele în aplicații reale, dezvoltând competențe digitale, gândire critică și spirit de inovare. Totodată, proiectul va realiza un kit educațional open-source, astfel încât activitățile să poată fi replicate și în alte școli și comunități.",
+                listOf("100 de elevi beneficiari", "3 comunități implicate", "3 ateliere practice", "Kit educațional gratuit", "Program: Start ONG 2025")
+            ),
+            ProjectData(
+                "GreenBots STEAM", 
+                "Utilizarea tehnologiei 3D pentru scanarea și reproducerea artefactelor istorice și culturale.", 
+                Res.drawable.Ftc26,
+                "Proiectul vizează refacerea unor artefacte prin scanare și imprimare 3D, îmbinând tehnologia modernă cu protejarea patrimoniului cultural. Elevii învață să folosească scanere 3D de precizie și să modeleze digital obiecte complexe.",
+                listOf("Scanare 3D", "Reproducere artefacte", "Educație culturală")
+            )
         )
     }
-    Column {
-        Surface(
-            color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(17.dp, 17.dp, 0.dp, 0.dp),
-            modifier = Modifier.height(IntrinsicSize.Max).padding(start = 120.dp, top = 30.dp)
+
+    Column(modifier = Modifier.padding(horizontal = 64.dp).widthIn(max = 1200.dp)) {
+        FlowRow(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(24.dp),
+            verticalArrangement = Arrangement.spacedBy(32.dp),
+            maxItemsInEachRow = 3
         ) {
-            Image(
-                modifier = Modifier.padding(8.dp, 8.dp).size(300.dp),
-                painter = painterResource(Res.drawable.Orange),
-                contentDescription = ""
-            )
-        }
-
-        Surface(
-            color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(0.dp, 17.dp, 17.dp, 17.dp),
-            modifier = Modifier.padding(120.dp, 0.dp, 120.dp, 48.dp)
-        ) {
-            Text(
-                text = "In data de 1 decembrie 2024 am reusit sa finalizam proiectul SuperCoders sustinut de catre  Fundatia orange .\n" + "Am organizat o festivitate de premiere unde o parte dintre copiii ce au participat la acest proiect si-au prezentat in fata audientei proiectul realizat . Copiii si-au depasit emotiile si chiar au impresionat audienta ( formata din parinti/cunoscuti) cu performantele prezentate. Intelegem ca viitorul o sa aiba un cuvant de spus in lumea digitala , asa ca aceste oportunitati de a te pregati pt provocarile viitorului sunt mai mult decat importante/necesare .\n" + "Multumim inca odata Fundatia Orange si Alexandru Odobescu pt sustine si implicare.",
-                style = MaterialTheme.typography.headlineMedium,
-                modifier = Modifier.padding(33.dp, 33.dp),
-
-                )
-        }
-/*
-        val localDensity = LocalDensity.current
-        var tabWidth by remember { mutableStateOf(0.dp) }
-
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .background(Color.Green)
-                .fillMaxWidth()
-                .height(40.dp)
-                .padding(horizontal = 8.dp)
-        ) {
-
-            Column(
-                modifier = Modifier
-                    .background(Color.Yellow)
-                    .fillMaxHeight(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Box(
-                    modifier = Modifier
-                        .background(Color.Blue)
-                        .weight(1F)
-                        .onGloballyPositioned { coordinates ->
-                            tabWidth = with(localDensity) { coordinates.size.width.toDp() }
-                        }
-                ) {
-                    Text(
-                        text = "TAB 1",
-                        modifier = Modifier
-                            .padding(8.dp)
-                    )
-                }
-                HorizontalDivider(
-                    thickness = 2.dp,
-                    color = Color.Red,
-                    modifier = Modifier
-                        .width(tabWidth)
-                        .padding(horizontal = 5.dp)
-                )
-            }
-
-            Column(
-                modifier = Modifier
-                    .background(Color.Yellow)
-                    .fillMaxHeight(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Box(
-                    modifier = Modifier
-                        .background(Color.Blue)
-                        .weight(1F)
-                        .onGloballyPositioned { coordinates ->
-                            tabWidth = with(localDensity) { coordinates.size.width.toDp() }
-                        }
-                ) {
-                    Text(
-                        text = "TAB 2",
-                        modifier = Modifier
-                            .padding(8.dp)
-                    )
-                }
-                HorizontalDivider(
-                    thickness = 2.dp,
-                    color = Color.Red,
-                    modifier = Modifier
-                        .width(tabWidth)
-                        .padding(horizontal = 5.dp)
+            projects.forEach { project ->
+                ProjectCard(
+                    modifier = Modifier.width(350.dp), 
+                    project = project, 
+                    onClick = { onProjectClick(project) }
                 )
             }
         }
-
-        val maxWitdh =
-            painterResource(items.minBy { painterResource(it.imageResId).intrinsicSize.width }.imageResId).intrinsicSize.width
-
-
- */
-        ///Carousel test
-
-        /*HorizontalMultiBrowseCarousel(
-            state = rememberCarouselState { items.count() },
-            modifier = Modifier
-                .fillMaxWidth()
-                .wrapContentHeight()
-                .padding(top = 16.dp, bottom = 16.dp),
-            preferredItemWidth = 300.dp,
-            itemSpacing = 12.dp,
-            contentPadding = PaddingValues(horizontal = 24.dp),
-            maxSmallItemWidth = 120.dp
-        ) { i ->
-            val item = items[i]
-            Image(
-                modifier = Modifier
-                    .maskClip(MaterialTheme.shapes.extraLarge),
-                painter = painterResource(item.imageResId),
-                contentDescription = item.contentDescription,
-                contentScale = ContentScale.Fit
-            )
-        }
-         */
     }
 }
+
+@Composable
+fun ProjectCard(modifier: Modifier = Modifier, project: ProjectData, onClick: () -> Unit) {
+    ElevatedCard(
+        modifier = modifier.height(400.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.elevatedCardColors(containerColor = Color.White)
+    ) {
+        Column {
+            Image(
+                painter = painterResource(project.image),
+                contentDescription = null,
+                modifier = Modifier.fillMaxWidth().height(200.dp).padding(16.dp),
+                contentScale = ContentScale.Fit
+            )
+            Column(modifier = Modifier.padding(24.dp)) {
+                Text(project.title, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = BrandDarkBlue))
+                Spacer(Modifier.height(12.dp))
+                Text(project.description, style = MaterialTheme.typography.bodyMedium, color = Color.DarkGray)
+                Spacer(Modifier.weight(1f))
+                Text(
+                    text = "VEZI DETALII →", 
+                    color = BrandCoral, 
+                    fontWeight = FontWeight.Bold, 
+                    modifier = Modifier.clickable { onClick() }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun ProjectDetailScreen(project: ProjectData, onBack: () -> Unit) {
+    Column(modifier = Modifier.fillMaxWidth()) {
+        // Simple Back Header
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(BrandDarkBlue)
+                .padding(vertical = 16.dp, horizontal = 64.dp)
+        ) {
+            TextButton(onClick = onBack) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, null, tint = Color.White)
+                    Spacer(Modifier.width(8.dp))
+                    Text("ÎNAPOI LA PROIECTE", color = Color.White, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+
+        Spacer(Modifier.height(48.dp))
+
+        Row(
+            modifier = Modifier
+                .padding(horizontal = 64.dp)
+                .widthIn(max = 1200.dp)
+                .align(Alignment.CenterHorizontally),
+            horizontalArrangement = Arrangement.spacedBy(48.dp)
+        ) {
+            // Main Content
+            Column(modifier = Modifier.weight(1.5f)) {
+                Text(
+                    text = project.title,
+                    style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Bold, color = BrandDarkBlue)
+                )
+                Box(Modifier.padding(top = 8.dp).width(80.dp).height(4.dp).background(BrandCoral))
+                
+                Spacer(Modifier.height(32.dp))
+                
+                Text(
+                    text = project.fullDescription,
+                    style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 32.sp),
+                    color = Color.DarkGray
+                )
+                
+                Spacer(Modifier.height(48.dp))
+                
+                // Project Image
+                Surface(
+                    modifier = Modifier.fillMaxWidth().height(400.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.White,
+                    shadowElevation = 8.dp
+                ) {
+                    Image(
+                        painter = painterResource(project.image),
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize().padding(32.dp),
+                        contentScale = ContentScale.Fit
+                    )
+                }
+            }
+
+            // Sidebar: Impact
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .background(Color(0xFFF0F4F8), RoundedCornerShape(16.dp))
+                    .padding(32.dp)
+            ) {
+                Text(
+                    text = "Impact și detalii",
+                    style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold, color = BrandDarkBlue)
+                )
+                Spacer(Modifier.height(24.dp))
+                
+                project.impact.forEach { metric ->
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 12.dp)) {
+                        Icon(Icons.Default.CheckCircle, null, tint = BrandCoral, modifier = Modifier.size(24.dp))
+                        Spacer(Modifier.width(16.dp))
+                        Text(metric, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium))
+                    }
+                }
+                
+                Spacer(Modifier.height(32.dp))
+                
+                // Removed CTA Button
+            }
+        }
+    }
+}
+
+data class ProjectData(
+    val title: String, 
+    val description: String, 
+    val image: org.jetbrains.compose.resources.DrawableResource,
+    val fullDescription: String,
+    val impact: List<String>
+)

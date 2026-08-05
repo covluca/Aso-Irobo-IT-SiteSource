@@ -1,0 +1,5 @@
+- `[x]` Remove redundant `verticalScroll` from `HomeScreen.kt`
+- `[x]` Remove redundant `verticalScroll` from `AboutUs.kt`
+- `[x]` Remove redundant `verticalScroll` from `EventsAndAnnouncements.kt`
+- `[x]` Clean up unused imports
+- `[ ]` Verify build

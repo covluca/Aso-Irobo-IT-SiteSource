@@ -271,11 +271,15 @@ fun TabGroupScope.Tab(
     enabled: Boolean = true,
     indication: Indication = LocalIndication.current,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+    dropdownContent: @Composable (ColumnScope.() -> Unit)? = null,
     content: @Composable () -> Unit
 ) {
     val focusRequester = remember(key) { FocusRequester() }
     val borderColor = remember { mutableStateOf(Transparent) }
     val primary = MaterialTheme.colorScheme.primary
+    var expanded by remember { mutableStateOf(false) }
+    val isSelected = state.selectedTab == key
+
     DisposableEffect(key) {
         tabFocusRequesters[key] = focusRequester
         onDispose {
@@ -284,27 +288,40 @@ fun TabGroupScope.Tab(
     }
 
     Box(
-        modifier = modifier.selectable(
-            selected = state.selectedTab == key,
-            onClick = {
-                state.selectedTab = key
-                focusRequester.requestFocus()
-            },
-            indication = null,
-            interactionSource = interactionSource,
-            enabled = enabled,
-            role = Role.Tab
-        ).focusRequester(focusRequester).onFocusChanged {
-            borderColor.value = if (it.isFocused) primary else Transparent
-            //if (it.isFocused) {
-            //    state.focusedTab = key
-            //}
-        }.focusable(interactionSource = interactionSource).border(3.dp, borderColor.value, RoundedCornerShape(17.dp))
-
-
+        modifier = modifier
+            .clip(RoundedCornerShape(17.dp))
+            .background(if (isSelected) primary.copy(alpha = 0.08f) else Transparent)
+            .selectable(
+                selected = isSelected,
+                onClick = {
+                    if (dropdownContent != null) {
+                        expanded = !expanded
+                    } else {
+                        state.selectedTab = key
+                    }
+                    focusRequester.requestFocus()
+                },
+                indication = null,
+                interactionSource = interactionSource,
+                enabled = enabled,
+                role = Role.Tab
+            ).focusRequester(focusRequester).onFocusChanged {
+                borderColor.value = if (it.isFocused) primary else Transparent
+            }.focusable(interactionSource = interactionSource)
+            .border(2.dp, if (isSelected) primary else borderColor.value, RoundedCornerShape(17.dp))
     ) {
         Box(Modifier.padding(8.dp)) {
             content()
+        }
+
+        if (dropdownContent != null) {
+            androidx.compose.material3.DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false },
+                modifier = Modifier.background(MaterialTheme.colorScheme.surface)
+            ) {
+                dropdownContent()
+            }
         }
     }
 }
