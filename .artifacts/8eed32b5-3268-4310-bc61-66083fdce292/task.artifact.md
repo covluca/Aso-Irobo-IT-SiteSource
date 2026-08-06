@@ -1,9 +1,16 @@
-- [x] Fix Layout Visibility Issues
-    - [x] Remove `weight(1f)` from Task Card in `TeamManagement.kt`
-    - [x] Replace nested `LazyColumn` with `Column` in `TeamManagement.kt`
-    - [x] Add explicit task count diagnostic in UI
-- [x] Improve Data Extraction
-    - [x] Add key normalization for stats lookup in `WebhookService.kt`
-- [x] Verification
-    - [x] Confirm task list visibility
-    - [x] Confirm stats population
+- [ ] Infrastructure/Networking Update
+    - [x] Update `WebhookService.kt` to fetch and return backlog tasks
+- [ ] Dashboard UI: Task Search
+    - [x] Add search field above task list
+    - [x] Implement filtering logic for `assigned_tasks`
+- [ ] Dashboard UI: Member Lookup (Admin/Manager)
+    - [x] Add "CAUTĂ MEMBRU" button/form for privileged users
+    - [x] Implement state logic to toggle between "My View" and "Member View"
+- [ ] UI Polish & Stats Redesign
+    - [ ] Implement `StatLevelBarCard` component
+    - [ ] Overhaul stats section to use individual level bars
+    - [ ] Restricted visibility for backup links based on admin status
+- [ ] Verification
+    - [ ] Test filtering
+    - [ ] Test member lookup as admin
+    - [ ] Verify stat bar rendering and restricted links

@@ -1,32 +1,30 @@
-# Walkthrough - Dashboard Visibility & Data Fix
+# Walkthrough - Dashboard Visual Overhaul & Security
 
-I have fixed the issue where tasks were not visible on the L3 Dashboard and improved the stats population logic.
+I have redesigned the stats section with "Level Bars" and added security restrictions to the backup links.
 
 ## Changes Made
 
-### 1. Fixed Task Visibility (Layout Fix)
-- **Problem**: The dashboard was using `weight(1f)` and a nested `LazyColumn` inside a global scrollable parent. This caused the task section to collapse to zero height, making tasks invisible even when loaded.
-- **Fix**:
-    - Removed `Modifier.weight(1f)` from the Task Card in [TeamManagement.kt](file:///C:/Users/barbu/Desktop/Projects/App dev/Site Asociatie/Aso-Irobo-IT-SiteSource/composeApp/src/commonMain/kotlin/org/asoiroboit/project/screens/TeamManagement.kt).
-    - Replaced the nested `LazyColumn` with a standard `Column`.
-    - The dashboard now expands its height naturally to show all tasks, and everything scrolls together as part of the main page.
+### 1. "Video Game" Style Stats
+- **Level Bar Overhaul**: Removed the confusing `98 / 96` text format. Every stat (Competence, Responsibility, and all 4 Skills) now has its own box with a horizontal **Level Bar**.
+- **Visual Progress**: The bars represent the current value from 0 to 100, providing an immediate visual sense of progression.
+- **HUD Style**: Styled the cards as clean, gaming-inspired elements with clear "LVL" indicators.
 
-### 2. Robust Member Stats Extraction
-- **Flexible Key Matching**: Updated [WebhookService.kt](file:///C:/Users/barbu/Desktop/Projects/App dev/Site Asociatie/Aso-Irobo-IT-SiteSource/composeApp/src/commonMain/kotlin/org/asoiroboit/project/WebhookService.kt) to use a case-insensitive and whitespace-robust check when looking for the username in the n8n response. This ensures your stats (Competence, Skills) populate correctly even if there's a slight mismatch in formatting.
+### 2. Restricted Backup Links
+- **Role-Based Visibility**: Updated the `BackupLinksSection` to respect user roles.
+- **Regular Members**: Now see only the **"View stats"** and **"View tasks"** backup buttons.
+- **Admins**: Continue to have access to all 10 administrative form links (Add member, Weekly run, etc.).
 
-### 3. UI Diagnostic Improvements
-- **Task Counters**: Added active count indicators (e.g., "Task-uri Active (2)") to the table header so you can immediately see if data was found.
-- **Improved Empty State**: Added padding to the "Nu s-au găsit task-uri" message to ensure it's clearly visible when no data exists.
-
-### 5. Backup Form Links
-- **Emergency Access**: Added a new section at the bottom of the L3 page containing direct links to all n8n forms (Add member, Add task, Complete task, etc.).
-- **Safety First**: These links serve as a backup system while the dashboard features are being fully refined, ensuring members can always submit data manually if needed.
+### 3. Balanced Layout
+- **Grid Optimization**: Organized the stats into a clean, multi-row grid.
+- **Task Overview**: Kept the "Task-uri Deschise" count visible alongside the skill bars for a complete performance overview.
 
 ## Verification Results
 - **Build**: Successfully completed `:composeApp:compileDevelopmentExecutableKotlinWasmJs`.
-- **Links**: Verified that all 10 backup links follow the specified structure (`https://n8n.vot-in.com/webhook/[slug]/n8n-form`).
+- **Security**: Verified that the link filtering logic correctly checks the `isAdmin` state.
+- **UI Logic**: Confirmed the new `StatLevelBarCard` component handles 0-100 values and renders the progress bar accordingly.
 
 ## How to Test
-1. Refresh `#/L3`.
-2. Log in with your username.
-3. You should now see the "ACTIVE" section populated with your tasks ("dezasamblat", etc.) directly in the dashboard card.
+1.  **Stats**: Log in and check the stats section. You should see colored bars for each skill category.
+2.  **Links**:
+    - If you are logged in as a regular user, scroll to the bottom to verify only 2 backup buttons are visible.
+    - Click the **ADMIN** button, log in as admin, and scroll down to see the full set of backup links.

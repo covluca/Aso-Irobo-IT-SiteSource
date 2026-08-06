@@ -369,7 +369,6 @@ fun AboutStatsFooter() {
         ) {
             AboutStatItem(Icons.Default.School, "500+", "Tineri implicați")
             AboutStatItem(Icons.Default.SmartToy, "25+", "Proiecte implementate")
-            AboutStatItem(Icons.Default.Euro, "100.000+", "Euro atrași în proiecte")
             AboutStatItem(Icons.Default.EmojiEvents, "40+", "Premii naționale și internaționale")
             AboutStatItem(Icons.Default.Business, "30+", "Școli și parteneri")
             AboutStatItem(Icons.Default.Language, "3", "Proiecte Erasmus+")

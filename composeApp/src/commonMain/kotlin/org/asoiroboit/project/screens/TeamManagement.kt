@@ -6,7 +6,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.automirrored.filled.Assignment
+import androidx.compose.material.icons.automirrored.filled.FormatListBulleted
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -132,39 +133,56 @@ fun TeamManagementScreen() {
                     }
                 }
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(24.dp)) {
-                    // ... Stats cards same as before ...
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                        ManagementStatCard(
-                            modifier = Modifier.weight(1f),
-                            title = "Competență / Responsibility",
-                            value = "${stats.competence} / ${stats.responsibility}",
-                            icon = Icons.Default.Star,
-                            color = BrandDarkBlue
-                        )
-                        ManagementStatCard(
-                            modifier = Modifier.weight(1f),
-                            title = "Task-uri Deschise",
-                            value = stats.openTasks.toString(),
-                            icon = Icons.AutoMirrored.Filled.List,
-                            color = BrandCoral
-                        )
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                    // Left Column: Core Stats
+                    ElevatedCard(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.elevatedCardColors(containerColor = Color.White)
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp)) {
+                            Text("Core Metrics", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandDarkBlue)
+                            Spacer(Modifier.height(16.dp))
+                            CompactStatBar(title = "Competence", value = stats.competence, color = BrandDarkBlue)
+                            Spacer(Modifier.height(12.dp))
+                            CompactStatBar(title = "Responsibility", value = stats.responsibility, color = BrandDarkBlue)
+                        }
                     }
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-                        ManagementStatCard(
-                            modifier = Modifier.weight(1f),
-                            title = "Skill Mech / Prog",
-                            value = "${stats.skills.mechanical} / ${stats.skills.programming}",
-                            icon = Icons.Default.Settings,
-                            color = BrandOrange
-                        )
-                        ManagementStatCard(
-                            modifier = Modifier.weight(1f),
-                            title = "Skill Org / PR",
-                            value = "${stats.skills.organization} / ${stats.skills.pr}",
-                            icon = Icons.Default.Groups,
-                            color = BrandGreen
-                        )
+
+                    // Right Column: Technical Skills
+                    ElevatedCard(
+                        modifier = Modifier.weight(1.5f),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.elevatedCardColors(containerColor = Color.White)
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp)) {
+                            Text("Technical Skills", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = BrandOrange)
+                            Spacer(Modifier.height(16.dp))
+                            Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    CompactStatBar(title = "Mechanical", value = stats.skills.mechanical, color = BrandOrange)
+                                    Spacer(Modifier.height(12.dp))
+                                    CompactStatBar(title = "Programming", value = stats.skills.programming, color = BrandOrange)
+                                }
+                                Column(modifier = Modifier.weight(1f)) {
+                                    CompactStatBar(title = "Organization", value = stats.skills.organization, color = BrandGreen)
+                                    Spacer(Modifier.height(12.dp))
+                                    CompactStatBar(title = "PR", value = stats.skills.pr, color = BrandGreen)
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Small Task Summary Card
+                    ElevatedCard(
+                        modifier = Modifier.width(200.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.elevatedCardColors(containerColor = BrandCoral.copy(alpha = 0.1f))
+                    ) {
+                        Column(modifier = Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text("Active Tasks", style = MaterialTheme.typography.labelMedium, color = BrandCoral)
+                            Text(stats.openTasks.toString(), style = MaterialTheme.typography.displayMedium, fontWeight = FontWeight.Bold, color = BrandCoral)
+                        }
                     }
                 }
             }
@@ -233,7 +251,7 @@ fun TeamManagementScreen() {
                 }
             }
 
-            BackupLinksSection()
+            BackupLinksSection(isAdmin)
 
             Spacer(Modifier.height(64.dp))
             Footer()
@@ -371,9 +389,9 @@ fun TeamManagementScreen() {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun BackupLinksSection() {
+fun BackupLinksSection(isAdmin: Boolean) {
     val uriHandler = LocalUriHandler.current
-    val forms = listOf(
+    val allForms = listOf(
         "Add member" to "https://n8n.vot-in.com/webhook/add-member/n8n-form",
         "Add task" to "https://n8n.vot-in.com/webhook/add-task/n8n-form",
         "Add event" to "https://n8n.vot-in.com/webhook/add-event/n8n-form",
@@ -385,6 +403,11 @@ fun BackupLinksSection() {
         "Manage leave" to "https://n8n.vot-in.com/webhook/manage-leave/n8n-form",
         "Manual weekly run" to "https://n8n.vot-in.com/webhook/manual-weekly/n8n-form",
     )
+
+    val publicForms = listOf("View stats", "View tasks")
+    val visibleForms = if (isAdmin) allForms else allForms.filter { it.first in publicForms }
+
+    if (visibleForms.isEmpty()) return
 
     Column(
         modifier = Modifier
@@ -402,7 +425,7 @@ fun BackupLinksSection() {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            forms.forEach { (label, url) ->
+            visibleForms.forEach { (label, url) ->
                 OutlinedButton(
                     onClick = { uriHandler.openUri(url) },
                     shape = RoundedCornerShape(8.dp),
@@ -410,6 +433,79 @@ fun BackupLinksSection() {
                 ) {
                     Text(label, style = MaterialTheme.typography.labelMedium, color = BrandDarkBlue)
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun CompactStatBar(title: String, value: Int, color: Color) {
+    Column {
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(title, style = MaterialTheme.typography.bodySmall, color = Color.Gray)
+            Text(value.toString(), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold, color = color)
+        }
+        Spacer(Modifier.height(4.dp))
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(6.dp)
+                .background(Color.LightGray.copy(alpha = 0.2f), RoundedCornerShape(3.dp))
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth(value.toFloat() / 100f)
+                    .fillMaxHeight()
+                    .background(color, RoundedCornerShape(3.dp))
+            )
+        }
+    }
+}
+
+@Composable
+fun StatLevelBarCard(
+    modifier: Modifier = Modifier,
+    title: String,
+    value: Int,
+    icon: ImageVector,
+    color: Color
+) {
+    ElevatedCard(
+        modifier = modifier,
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.elevatedCardColors(containerColor = Color.White)
+    ) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    modifier = Modifier
+                        .size(36.dp)
+                        .background(color.copy(alpha = 0.1f), RoundedCornerShape(8.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(icon, null, tint = color, modifier = Modifier.size(20.dp))
+                }
+                Spacer(Modifier.width(12.dp))
+                Text(text = title, style = MaterialTheme.typography.labelLarge, color = Color.Gray)
+                Spacer(Modifier.weight(1f))
+                Text(text = "LVL $value", style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold, color = color))
+            }
+            
+            Spacer(Modifier.height(16.dp))
+            
+            // Level Bar
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(12.dp)
+                    .background(Color.LightGray.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(value.toFloat() / 100f)
+                        .fillMaxHeight()
+                        .background(color, RoundedCornerShape(6.dp))
+                )
             }
         }
     }

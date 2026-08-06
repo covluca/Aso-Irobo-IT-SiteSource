@@ -164,7 +164,6 @@ fun ImpactStatsBar() {
     val stats = listOf(
         StatData(Icons.Default.Groups, "500+", "Tineri implicați"),
         StatData(Icons.AutoMirrored.Filled.Assignment, "25", "Proiecte implementate"),
-        StatData(Icons.Default.Euro, "100.000+", "Euro atrași în proiecte"),
         StatData(Icons.Default.EmojiEvents, "40+", "Premii naționale și internaționale"),
         StatData(Icons.Default.Language, "3", "Proiecte Erasmus+")
     )
